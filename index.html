@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{serverName}}</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+        body {
+            background: linear-gradient(145deg, #0b1a1e 0%, #1a2f2f 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .card {
+            max-width: 820px;
+            width: 100%;
+            background: rgba(30, 45, 45, 0.75);
+            backdrop-filter: blur(8px);
+            border-radius: 48px;
+            padding: 32px 28px;
+            box-shadow: 0 25px 45px -12px rgba(0,0,0,0.8), 0 0 0 1px rgba(230,190,130,0.15);
+            color: #e9f0e6;
+            border: 1px solid rgba(220,180,120,0.20);
+        }
+        .logo-area {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+        .title {
+            font-size: 2.1rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #f7e3b0, #dbbd7a);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .description {
+            background: rgba(20, 35, 30, 0.6);
+            padding: 22px 24px;
+            border-radius: 32px;
+            margin: 18px 0 24px 0;
+            border-left: 5px solid #c9a86a;
+            box-shadow: inset 0 0 0 1px #3f5a4b;
+            line-height: 1.6;
+            font-size: 1.05rem;
+        }
+        .description i { color: #dbbd7a; margin-right: 6px; }
+        .description code {
+            background: #1a2a1f;
+            padding: 0 10px;
+            border-radius: 20px;
+        }
+        .feature-line { margin: 6px 0; }
+        .outro-line { margin-top: 10px; }
+
+        .server-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin: 18px 0 20px 0;
+        }
+        .server-box {
+            background: #182823;
+            padding: 16px 18px;
+            border-radius: 28px;
+            border: 1px solid #4b6b55;
+        }
+        .server-box .label {
+            font-weight: 600;
+            color: #dbbd7a;
+            font-size: 1rem;
+            display: block;
+            margin-bottom: 6px;
+        }
+        .server-box .detail {
+            font-size: 0.95rem;
+            color: #d4e8c9;
+            padding: 4px 0;
+        }
+        .server-box .detail i { width: 20px; color: #a1b89a; }
+        .server-box .ip {
+            font-family: monospace;
+            background: #0e1c16;
+            padding: 4px 12px;
+            border-radius: 20px;
+            display: inline-block;
+            border: 1px solid #5d7f62;
+            margin-top: 4px;
+            font-size: 0.9rem;
+        }
+        .version-tag {
+            display: inline-block;
+            background: #263b30;
+            padding: 2px 12px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            color: #d8dcc0;
+            border: 1px solid #627a5a;
+            margin-right: 6px;
+            margin-bottom: 4px;
+        }
+
+        .tg-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px 20px;
+            background: #1a2c26;
+            padding: 16px 20px;
+            border-radius: 32px;
+            margin: 20px 0 14px 0;
+            border: 1px solid #4d6b51;
+            justify-content: center;
+        }
+        .tg-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #0e1e18;
+            padding: 8px 22px 8px 18px;
+            border-radius: 40px;
+            border: 1px solid #4a6b4e;
+            transition: 0.2s;
+            cursor: pointer;
+            color: #e2e8d6;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+        }
+        .tg-item:hover { background: #1d352a; border-color: #b8a56a; transform: scale(1.02); }
+        .tg-item i { color: #31a9e0; font-size: 1.3rem; }
+        .tg-item .owner-icon { color: #dbbd7a; }
+        .tg-item .faq-icon { color: #c9a86a; }
+        .tg-item .thanks-icon { color: #e07a9e; }
+
+        .footer-small {
+            display: flex;
+            justify-content: center;
+            margin-top: 22px;
+            font-size: 0.8rem;
+            color: #a1b89a;
+            border-top: 1px solid #3a5542;
+            padding-top: 16px;
+        }
+
+        @media (max-width: 550px) {
+            .card { padding: 20px 16px; }
+            .title { font-size: 1.7rem; flex-wrap: wrap; }
+            .server-info { grid-template-columns: 1fr; }
+            .tg-section { flex-direction: column; align-items: center; }
+        }
+    </style>
+</head>
+<body>
+<div class="card">
+    <div class="logo-area">
+        <div class="title" id="serverTitle"></div>
+    </div>
+
+    <div class="description" id="descriptionBox"></div>
+
+    <div class="server-info">
+        <div class="server-box">
+            <span class="label"><i class="fab fa-java"></i> Java</span>
+            <div class="detail">
+                <i class="fas fa-tag"></i> Версии:
+                <span class="version-tag" id="javaVersions"></span>
+            </div>
+            <div class="detail">
+                <i class="fas fa-network-wired"></i> IP:
+                <span class="ip" id="javaIp"></span>
+            </div>
+        </div>
+        <div class="server-box">
+            <span class="label"><i class="fas fa-mobile-alt"></i> Bedrock</span>
+            <div class="detail">
+                <i class="fas fa-tag"></i> Версии:
+                <span class="version-tag" id="bedrockVersions"></span>
+            </div>
+            <div class="detail">
+                <i class="fas fa-network-wired"></i> IP:
+                <span class="ip" id="bedrockIp"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="tg-section" id="linksBox"></div>
+
+    <div class="footer-small">
+        <span id="footerText"></span>
+    </div>
+</div>
+
+<script src="config.js"></script>
+<script>
+(function () {
+    const C = SITE_CONFIG;
+
+    function applyServerName(text) {
+        return text.replace(/\{\{serverName\}\}/g, C.serverName);
+    }
+
+    document.title = C.serverName;
+    document.getElementById('serverTitle').textContent = C.serverName;
+
+    const desc = C.description;
+    const box = document.getElementById('descriptionBox');
+    box.innerHTML = `
+        <p><i class="fas fa-fire"></i> <strong>${applyServerName(desc.title)}</strong></p>
+        <p style="margin-top:8px;">${applyServerName(desc.intro)}</p>
+        ${desc.features.map(f => `
+            <div class="feature-line">
+                <i class="${f.icon}"></i> <strong>${applyServerName(f.title)}</strong> — ${applyServerName(f.text)}
+            </div>
+        `).join('')}
+        <p class="outro-line">${applyServerName(desc.outro)}</p>
+    `;
+
+    document.getElementById('javaVersions').textContent = C.javaVersions;
+    document.getElementById('javaIp').textContent = C.javaPort
+        ? `${C.javaIp}:${C.javaPort}`
+        : C.javaIp;
+
+    document.getElementById('bedrockVersions').textContent = C.bedrockVersions;
+    document.getElementById('bedrockIp').textContent = C.bedrockPort
+        ? `${C.bedrockIp}:${C.bedrockPort}`
+        : C.bedrockIp;
+
+    const links = [
+        { href: C.links.channel, icon: 'fab fa-telegram-plane', text: C.buttons.channel, cls: '' },
+        { href: C.links.chat,    icon: 'fab fa-telegram-plane', text: C.buttons.chat,    cls: '' },
+        { href: C.links.owner,   icon: 'fas fa-user-cog',       text: C.buttons.owner,   cls: 'owner-icon' },
+        { href: C.links.faq,     icon: 'fas fa-question-circle',text: C.buttons.faq,     cls: 'faq-icon' },
+        { href: C.links.thanks,  icon: 'fas fa-heart',          text: C.buttons.thanks,  cls: 'thanks-icon' },
+    ];
+    document.getElementById('linksBox').innerHTML = links.map(l => `
+        <a class="tg-item" href="${l.href}" ${l.href.startsWith('http') ? 'target="_blank"' : ''}>
+            <i class="${l.icon} ${l.cls}"></i> ${l.text}
+        </a>
+    `).join('');
+
+    document.getElementById('footerText').textContent = `${C.serverName} · ${C.year}`;
+})();
+</script>
+</body>
+</html>
